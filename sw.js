@@ -1,11 +1,13 @@
 
-const CACHE_NAME = "glowria-admin-v5";
+const CACHE_NAME = "glowria-admin-v6";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png"
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-glowria.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -14,6 +16,7 @@ self.addEventListener("install", (event) => {
       return cache.addAll(FILES_TO_CACHE);
     })
   );
+
   self.skipWaiting();
 });
 
@@ -27,6 +30,7 @@ self.addEventListener("activate", (event) => {
       )
     )
   );
+
   self.clients.claim();
 });
 
