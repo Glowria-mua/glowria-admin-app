@@ -4,40 +4,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17120e">
+  <meta name="theme-color" content="#58384d">
   <meta name="description" content="Dashboard Admin GLOWRIA MUA">
   <title>GLOWRIA ADMIN</title>
   <link rel="manifest" href="./manifest.json">
+
   <style>
     * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #17120e;
+      background: #fcf8fa;
+      font-family: Arial, sans-serif;
     }
+
     iframe {
       display: block;
       width: 100%;
       height: 100%;
       border: 0;
-      background: #17120e;
+      background: #fcf8fa;
+    }
+
+    .install-button {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      right: 18px;
+      bottom: 20px;
+      padding: 14px 21px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #58384d, #ad7892);
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 5px 20px #58384d45;
+      cursor: pointer;
+    }
+
+    .install-button:active {
+      transform: scale(.96);
     }
   </style>
 </head>
+
 <body>
+
+  <button class="install-button" id="installBtn">
+    ✨ INSTALL GLOWRIA
+  </button>
+
   <iframe
     src="https://script.google.com/macros/s/AKfycbwtQLIOZKf8odgLWYEkw7Pk-pm00u7aVK_0EqEIlTNrGk-bRyFeSDbJH-halXgkVHCs/exec?page=admin"
+    title="GLOWRIA ADMIN">
   </iframe>
 
   <script>
+    let deferredPrompt = null;
+
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.style.display = "block";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+
+      deferredPrompt.prompt();
+
+      const result = await deferredPrompt.userChoice;
+
+      if (result.outcome === "accepted") {
+        installBtn.style.display = "none";
+      }
+
+      deferredPrompt = null;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installBtn.style.display = "none";
+      deferredPrompt = null;
+    });
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
         navigator.serviceWorker.register("./sw.js");
       });
     }
   </script>
+
 </body>
 </html>
