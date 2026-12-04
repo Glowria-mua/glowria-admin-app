@@ -33,7 +33,7 @@
     .install-button {
       display: none;
       position: fixed;
-      z-index: 9999;
+      z-index: 99999;
       right: 18px;
       bottom: 20px;
       padding: 14px 21px;
@@ -69,24 +69,44 @@
 
     const installBtn = document.getElementById("installBtn");
 
+    function sudahTerpasang() {
+      return window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+    }
+
+    function perbaruiTombol() {
+      if (sudahTerpasang()) {
+        installBtn.style.display = "none";
+      }
+    }
+
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
+
       deferredPrompt = event;
-      installBtn.style.display = "block";
+
+      if (!sudahTerpasang()) {
+        installBtn.style.display = "block";
+      }
     });
 
     installBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
 
-      deferredPrompt.prompt();
+        const result = await deferredPrompt.userChoice;
 
-      const result = await deferredPrompt.userChoice;
+        if (result.outcome === "accepted") {
+          installBtn.style.display = "none";
+        }
 
-      if (result.outcome === "accepted") {
-        installBtn.style.display = "none";
+        deferredPrompt = null;
+      } else {
+        alert(
+          "Instalasi belum tersedia. " +
+          "Silakan gunakan menu browser Tambahkan ke layar utama."
+        );
       }
-
-      deferredPrompt = null;
     });
 
     window.addEventListener("appinstalled", () => {
@@ -94,11 +114,18 @@
       deferredPrompt = null;
     });
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./sw.js");
-      });
-    }
+    window.addEventListener("load", async () => {
+      perbaruiTombol();
+
+      if ("serviceWorker" in navigator) {
+        try {
+          await navigator.serviceWorker.register("./sw.js");
+          console.log("GLOWRIA Service Worker berhasil terdaftar");
+        } catch (error) {
+          console.error("Service Worker gagal:", error);
+        }
+      }
+    });
   </script>
 
 </body>
