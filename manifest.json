@@ -1,3 +1,4 @@
+
 {
   "name": "GLOWRIA MUA Admin",
   "short_name": "GLOWRIA",
@@ -6,13 +7,19 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#17120e",
-  "theme_color": "#17120e",
+  "background_color": "#58384d",
+  "theme_color": "#58384d",
   "icons": [
     {
       "src": "192.png",
       "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "icon-glowria.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
