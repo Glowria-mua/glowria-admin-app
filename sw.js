@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "glowria-admin-v7";
+const CACHE_NAME = "glowria-admin-v8";
 
 const FILES_TO_CACHE = [
   "./",
